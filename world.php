@@ -6,14 +6,25 @@ $dbname = 'world';
 
 $conn = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
 
+//Get the country parameter from the GET request
 $country = isset($_GET["country"]) ? $_GET["country"] :"";
 $lookup = isset($_GET["lookup"]) ? $_GET["lookup"] :"";
 
+//Check if it is looking up cities or countries
 if($lookup === 'cities'){
+  //SQL JOIN to get cities for specified country
+
+  //Use exact match for the cities
+  $stmt = $conn->prepare("SELECT cities.name, cities.district, cities.population FROM cities JOIN countries ON cities.country_code = countries.code WHERE countries.name LIKE :country");
+  $stmt->execute(['country' => $country]);
+  $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+  //If there is no exact match, a partial match is done
+  if(empty($results)){
   $stmt = $conn->prepare("SELECT cities.name, cities.district, cities.population FROM cities JOIN countries ON cities.country_code = countries.code WHERE countries.name LIKE :country");
   $stmt->execute(['country' => "%$country%"]);
-
   $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+  }
   ?>
   <table>
     <thead>
@@ -35,6 +46,8 @@ if($lookup === 'cities'){
   </table>
   <?php
 }else{
+  //Lookup countries
+  //SQL to find specific countries
   $stmt = $conn->prepare("SELECT * FROM countries WHERE name LIKE :country");
   $stmt->execute(['country' => "%$country%"]);
   $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -44,7 +57,7 @@ if($lookup === 'cities'){
       <tr>
         <th>Country Name</th>
         <th>Continent</th>
-        <th>Independence Year</th>
+        <th>Independence</th>
         <th>Head of State</th>
       </tr>
     </thead>

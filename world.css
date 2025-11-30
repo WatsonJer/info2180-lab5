@@ -1,1 +1,112 @@
 /* Add your own styles */
+body {
+  font-family: apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+  margin: 0 auto;
+  background-color: whitesmoke;
+}
+
+header {
+  background-color: navy;
+  color: white;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 28px;
+  text-align: center;
+}
+
+#controls {
+  margin-bottom: 30px;
+}
+
+#controls > div {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+#controls .buttons {
+  display: flex;
+  gap: 10px;
+}
+
+label {
+  font-weight: bold;
+  color: navy;
+}
+
+#country {
+  padding: 10px;
+  font-size: 16px;
+  border: 2px solid;
+  border-radius: 4px;
+  width: 600px;
+}
+
+#lookup {
+  padding: 10px 20px;
+  background-color: skyblue;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#lookup-cities {
+  padding: 10px 20px;
+  background-color: turquoise;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#lookup:hover {
+  background-color: blue;
+}
+
+#lookup-cities:hover {
+  background-color: teal;
+}
+
+#result table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px auto;
+  max-width: 700px;
+}
+
+#result table thead {
+  background-color: skyblue;
+  color: white;
+  border-bottom: 1px solid black;
+  border-top: 1px solid black;
+  border-right: 1px solid black;
+  border-left: 1px solid black;
+}
+
+#result table th {
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+  border-right: 1px solid black;
+}
+
+#result table td {
+  padding: 12px;
+  border-bottom: 1px solid black;
+  border-right: 1px solid black;
+  border-left: 1px solid black;
+}
+
+#result table tbody tr:hover {
+  background-color: lightgray;
+}
